@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>通讯录</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 40px 20px; color: #1f2937; background: #f3f4f6; font-family: "Microsoft YaHei", sans-serif; }
+        main { max-width: 860px; margin: 0 auto; padding: 32px; background: white; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .08); }
+        h1 { margin-top: 0; }
+        form { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 12px; }
+        input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; }
+        button { padding: 10px 20px; color: white; background: #2563eb; border: 0; border-radius: 6px; cursor: pointer; }
+        table { width: 100%; margin-top: 28px; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+        th { background: #f9fafb; }
+        .empty { color: #6b7280; text-align: center; }
+        @media (max-width: 700px) { form { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<main>
+    <h1>简单通讯录</h1>
+    <form action="/save" method="post">
+        <input type="text" name="name" placeholder="姓名" required>
+        <input type="tel" name="phone" placeholder="电话" required>
+        <input type="text" name="address" placeholder="地址">
+        <button type="submit">保存联系人</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>姓名</th>
+            <th>电话</th>
+            <th>地址</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="contact : ${contacts}">
+            <td th:text="${contact.id}"></td>
+            <td th:text="${contact.name}"></td>
+            <td th:text="${contact.phone}"></td>
+            <td th:text="${contact.address}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(contacts)}">
+            <td class="empty" colspan="4">还没有联系人，请在上方添加。</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
